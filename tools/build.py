@@ -9,7 +9,9 @@ pages = {
         "名古屋を拠点に、自動車・企業ブランディング・国際ビジネス・ビジネスマッチング・システム開発で、経営者の課題に向き合う。FUMIYA STYLE 佐野史弥の公式サイト。"),
     "Branding.dc.html": ("branding.html", "BRANDING | FUMIYA STYLE",
         "企業ブランディング、SNS運用、採用ブランディング、Webサイト制作、AI活用まで。企業の魅力を見つけ、届く形にして社会へ伝える。"),
-    "Global.dc.html": ("global.html", "GLOBAL BUSINESS | FUMIYA STYLE",
+    "Manufacturing.dc.html": ("manufacturing/index.html", "製造業のホームページ制作｜RAF INDUSTRIES 株式会社 | FUMIYA STYLE",
+        "技術はあるのに、伝わっていない会社へ。現場を見て話を聞き、構造図で整理してから、製造業のホームページを制作します。名古屋市のRAF INDUSTRIES 株式会社、代表取締役 佐野史弥がご相談を承ります。"),
+    "Global.dc.html": ("global.html","GLOBAL BUSINESS | FUMIYA STYLE",
         "韓国関連事業、中国企業の日本市場参入支援、海外企業と日本企業のマッチング。名古屋を拠点に、国境を越えた事業機会をつなぐ。"),
     "Matching.dc.html": ("matching.html", "BUSINESS MATCHING | FUMIYA STYLE",
         "学生と企業のマッチング、採用支援、企業間ネットワーク構築。人と企業の可能性を、確かな関係でつなぐ。"),
@@ -22,7 +24,7 @@ pages = {
     "Privacy.dc.html": ("privacy.html", "プライバシーポリシー | FUMIYA STYLE",
         "FUMIYA STYLE（RAF INDUSTRIES Inc.）の個人情報の取り扱いについて。"),
 }
-URLS = {"Main.dc.html": "/", "Branding.dc.html": "/branding/", "Profile.dc.html": "/profile/"}
+URLS = {"Main.dc.html": "/", "Branding.dc.html": "/branding/", "Profile.dc.html": "/profile/", "Manufacturing.dc.html": "/manufacturing/"}
 linkmap = {k: URLS.get(k, "/" + v[0]) for k, v in pages.items()}
 FN_LIB = os.path.join(os.path.dirname(OUT.rstrip("/")) or ".", "netlify", "functions", "_lib")
 
@@ -77,7 +79,7 @@ img{max-width:100%;height:auto}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}'''
 
 def head(title, desc, fname, helmet):
-    path = {"index.html": "/", "branding.html": "/branding/", "profile/index.html": "/profile/"}.get(fname, "/" + fname)
+    path = {"index.html": "/", "branding.html": "/branding/", "profile/index.html": "/profile/", "manufacturing/index.html": "/manufacturing/"}.get(fname, "/" + fname)
     url = SITE + path
     abs_tags = (f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n'
                 f'<meta property="og:image" content="{SITE}/ogp.png">\n') if SITE else ""
