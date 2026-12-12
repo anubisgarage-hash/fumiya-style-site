@@ -1,0 +1,2 @@
+.rv.pre{opacity:0;transform:translateY(14px)}
+.rv.pre.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform .7s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
