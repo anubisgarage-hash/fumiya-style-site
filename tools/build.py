@@ -106,6 +106,11 @@ def head(title, desc, fname, helmet):
 <body>
 '''
 
+# scroll reveal: inlined on these pages only (articles and admin are untouched)
+MOTION = {"Main.dc.html", "Branding.dc.html", "Manufacturing.dc.html"}
+motion_css = open(os.path.join(SRC, "motion.css"), encoding="utf-8").read()
+motion_js = open(os.path.join(SRC, "motion.js"), encoding="utf-8").read()
+
 os.makedirs(OUT, exist_ok=True)
 for src, (fname, title, desc) in pages.items():
     s = open(os.path.join(SRC, src), encoding="utf-8").read()
@@ -140,10 +145,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)c
     prefill_js = '''(function(){var q=new URLSearchParams(location.search);var a=q.get('area');if(a&&/^[a-z]+$/.test(a)){var b=document.querySelector('input[name="area_'+a+'"]');if(b)b.checked=true;}
 var f=q.get('from');var h=document.getElementById('fs-source');if(h&&f&&/^[a-z0-9-]{1,80}$/.test(f))h.value='/branding/works/'+f+'/';})();
 '''
-    js = (sticky_js + prefill_js if src == "Main.dc.html" else "") + (menu_js if 'id="fs-menu"' in body else "")
+    js = (sticky_js + prefill_js if src == "Main.dc.html" else "") + (menu_js if 'id="fs-menu"' in body else "") + (motion_js if src in MOTION else "")
     script = "<script>\n" + js + "</script>\n" if js else ""
     if src == "Main.dc.html":
         helmet = ('<link rel="preload" as="image" href="/img/face-line.webp">\n' if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "face-line.webp")) else '') + helmet
+    if src in ("Main.dc.html", "Branding.dc.html"):
+        helmet = helmet.strip() + "\n<style>\n" + motion_css + "</style>"
     if src == "Branding.dc.html":
         body, n = re.subn(r'<section id="works-latest".*?</section>', '<!--WORKS_LATEST-->', body, flags=re.S)
         assert n == 1, "works-latest"
