@@ -203,7 +203,7 @@ header{background:var(--paper)!important}
 .pre.row::before,.pre.hr::before,.co>.pre::before{transform:scaleX(0)}
 .pre.row>*,.co>.pre>*,.pre.hr>*{opacity:0;transform:translateY(12px)}
 .pre.row>.num{transform:translateY(22px)}
-.pre.who-p img{clip-path:inset(0 0 100% 0)}
+.pre.who-p img{opacity:0;clip-path:inset(0 0 40% 0)}
 .pre.dk::before{clip-path:inset(0 5%)}
 .pre.in .lbl{opacity:1;transition:opacity .6s var(--ease)}
 .pre.in .lbl::before{transform:none;transition:transform .7s var(--ease)}
@@ -212,7 +212,7 @@ header{background:var(--paper)!important}
 .pre.in.row::before,.pre.in.hr::before,.co>.pre.in::before{transform:none;transition:transform .9s var(--ease)}
 .pre.in.row>*,.co>.pre.in>*,.pre.in.hr>*{opacity:1;transform:none;transition:opacity .6s var(--ease) .12s,transform .6s var(--ease) .12s}
 .pre.in.row>.num{transition-delay:.04s}
-.pre.in.who-p img{clip-path:inset(0);transition:clip-path .9s var(--ease)}
+.pre.in.who-p img{opacity:1;clip-path:inset(0);transition:opacity .5s var(--ease),clip-path .8s var(--ease)}
 .pre.in.dk::before{clip-path:inset(0);transition:clip-path .9s var(--ease)}
 /* 構造図：左から（スマホは上から）順に描く。文字は最初から薄く見えている */
 .part{--b:0s}
@@ -228,7 +228,7 @@ header{background:var(--paper)!important}
 .part.pre.in .cell>*{opacity:1;transition:opacity .5s var(--ease) calc(var(--b) + .2s + var(--i,0)*.13s)}
 .part.pre.in .cell>small{opacity:.8}
 .part.pre.in .hub{background-color:var(--paper);color:var(--navy);transition:background-color .7s var(--ease) var(--b),color .5s var(--ease) var(--b)}
-.part.pre.in .hub-bar{border-color:rgba(31,43,71,.18)}
+.part.pre.in .hub-bar{background:var(--paper);border-color:rgba(31,43,71,.18);transition:background-color .7s var(--ease) var(--b)}
 .part.pre.in .wire i{transform:none;transition:transform .6s var(--ease) calc(var(--b) + .4s + var(--i,0)*.13s)}
 .part.pre.in .con{clip-path:inset(0);transition:clip-path .8s cubic-bezier(.45,.05,.3,1) var(--b)}
 @media (min-width:900px){
